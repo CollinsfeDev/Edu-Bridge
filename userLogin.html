@@ -137,10 +137,7 @@
     </div>
 
     <script src="js/shared.js"></script>
-    <script src="js/login.js">
-          // Inside user-login.html <script>
-      setTimeout(() => window.location.href = 'profile.html', 800);
-    </script>
+    <script src="js/login.js"></script>
 
     <script>
       // js/login.js
@@ -154,9 +151,9 @@
         (function addDemoUsers() {
           let demoUsers = [
             {
-              name: "Collins Samuel",
-              email: "Samuel@gmail.com",
-              password: "556678",
+              name: "Demo Student",
+              email: "demo@edubridge.ng",
+              password: "demo1234",
               role: "student",
               joined: "2025-01-10T00:00:00Z",
             },
@@ -230,9 +227,6 @@
           }
         });
 
-        // Optional: Pre-fill demo credentials (using the first one)
-        emailInput.value = "Samuel@gmail.com";
-        passwordInput.value = "556678";
       })();
     </script>
       </body>

@@ -1,4 +1,3 @@
-contact.js
 document.getElementById('contact-form')?.addEventListener('submit', async e => {
   e.preventDefault();
   const status = document.getElementById('form-status');

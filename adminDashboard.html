@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EDU-BRIDGE | Admin Dashboard</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="" />
-  <link rel="stylesheet" href="css style/admin-dashboard.css" />
+    <link rel="stylesheet" href="css style/admin-dashboard.css" />
   
 </head>
 <body data-theme="light">
@@ -38,7 +37,7 @@
 
       <div class="sidebar-footer">
         <div class="admin-info">
-          <img src="assets/admin-avatar.png" alt="Admin avatar" width="40" height="40">
+          <img src="assets/edubridge.jpg" alt="Admin avatar" width="40" height="40">
           <div>
             <strong>Admin User</strong>
             <small>Super Administrator</small>
@@ -148,9 +147,13 @@
   </div>
 
   <script src="js/accessibility.js"></script>
-  <script src="js/admin-dashboard.js"></script>
   <script>
       // Your existing JS (unchanged)
+      // Only logged-in admins may view this page
+      if (!JSON.parse(localStorage.getItem("admin") || "null")) {
+        window.location.replace("admin.html");
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         const hamburgerBtn = document.getElementById("hamburgerBtn");
         const sidebar = document.getElementById("sidebar");
@@ -194,6 +197,7 @@
 
         document.getElementById("logout-btn").addEventListener("click", () => {
           if (confirm("Logout from admin panel?")) {
+            localStorage.removeItem("admin");
             window.location.href = "index.html";
           }
         });

@@ -6,7 +6,7 @@
   const admin = JSON.parse(localStorage.getItem("admin"));
   if (!admin || admin.role !== "admin") {
     alert("Access denied. Redirecting to login...");
-    window.location.href = "admin-login.html";
+    window.location.href = "admin.html";
     return;
   }
 
@@ -34,6 +34,9 @@
     });
   });
 
+  const esc = (v) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
   // Load Users
   function loadUsers() {
     const users = JSON.parse(localStorage.getItem("users") || "[]");
@@ -42,11 +45,11 @@
     users.forEach((u) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${u.name}</td>
-        <td>${u.email}</td>
+        <td>${esc(u.name)}</td>
+        <td>${esc(u.email)}</td>
         <td><span class="badge" style="background:${
           u.role === "admin" ? "#dc3545" : "#28a745"
-        };color:white;padding:2px 8px;border-radius:4px;">${u.role}</span></td>
+        };color:white;padding:2px 8px;border-radius:4px;">${esc(u.role)}</span></td>
         <td>${new Date(u.joined).toLocaleDateString()}</td>
       `;
       tbody.appendChild(tr);
@@ -137,9 +140,9 @@
       div.innerHTML = `
         <video controls src="${v.src}" style="width:200px;"></video>
         <div style="flex:1;">
-          <h3>${v.title}</h3>
-          <p><strong>Caption:</strong> ${v.caption}</p>
-          <p><small>Uploaded by ${v.uploadedBy} on ${new Date(
+          <h3>${esc(v.title)}</h3>
+          <p><strong>Caption:</strong> ${esc(v.caption)}</p>
+          <p><small>Uploaded by ${esc(v.uploadedBy)} on ${new Date(
         v.uploaded
       ).toLocaleDateString()}</small></p>
         </div>

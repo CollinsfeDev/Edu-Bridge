@@ -44,18 +44,21 @@
   incBtn?.addEventListener('click', () => {
     fontSize = Math.min(fontSize + 2, 28);
     document.documentElement.style.fontSize = fontSize + 'px';
+    localStorage.setItem('fontSize', fontSize);
     announce(`Font size increased`);
   });
 
   decBtn?.addEventListener('click', () => {
     fontSize = Math.max(fontSize - 2, 12);
     document.documentElement.style.fontSize = fontSize + 'px';
+    localStorage.setItem('fontSize', fontSize);
     announce(`Font size decreased`);
   });
 
   resetBtn?.addEventListener('click', () => {
     fontSize = 16;
     document.documentElement.style.fontSize = '16px';
+    localStorage.removeItem('fontSize');
     announce(`Font size reset`);
   });
 
